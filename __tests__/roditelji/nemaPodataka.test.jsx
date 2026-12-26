@@ -102,6 +102,7 @@ describe('stvarna nula i stvarna vrijednost', () => {
 
     expect(body.progress.map(p => p.vjezbe_accuracy)).toEqual([80, null])
     expect(JSON.stringify(body)).not.toMatch(/vjezbe_total_attempts|vjezbe_correct/)
+    expect(Object.keys(body.progress[0]).sort()).toEqual(['predmet', 'simulator_best_score', 'skripte_mastered_chapters', 'skripte_total_chapters', 'skripte_viewed_chapters', 'vjezbe_accuracy'])
     expect(adaptChild(body).predmeti.map(p => p.prog)).toEqual([80, null])
   })
 

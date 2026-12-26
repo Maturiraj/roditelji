@@ -88,11 +88,11 @@ export async function GET(_request, { params } = {}) {
       .limit(3),
     admin
       .from('user_predmet_progress')
-      .select('predmet, skripte_total_chapters, skripte_viewed_chapters, skripte_mastered_chapters, vjezbe_total_attempts, vjezbe_accuracy, simulator_best_score, simulator_last_score, simulator_attempts_count, last_activity_at')
+      .select('predmet, skripte_total_chapters, skripte_viewed_chapters, skripte_mastered_chapters, vjezbe_total_attempts, vjezbe_accuracy, simulator_best_score, last_activity_at')
       .eq('user_id', childId),
     admin
       .from('simulator_attempts')
-      .select('id, score_pct, created_at, target_studij_id, status')
+      .select('score_pct, created_at')
       .eq('user_id', childId)
       .eq('status', 'completed')
       .order('created_at', { ascending: false })
@@ -196,12 +196,16 @@ export async function GET(_request, { params } = {}) {
       plan: mergeFamilyTier(getEffectiveTier(profile), familyPlan),
     },
     targets: enrichedTargets,
-    // Roditelj vježbe vidi samo kao postotak: broj pokušaja ne napušta poslužitelj.
-    progress: progress.map(({ vjezbe_total_attempts, vjezbe_correct: _tocni, vjezbe_accuracy, ...ostalo }) => ({
-      ...ostalo,
-      vjezbe_accuracy: vjezbe_total_attempts > 0 ? vjezbe_accuracy : null,
+    // Samo ono što portal prikazuje; vježbe izlaze kao postotak po predmetu.
+    progress: progress.map(p => ({
+      predmet: p.predmet,
+      skripte_total_chapters: p.skripte_total_chapters,
+      skripte_viewed_chapters: p.skripte_viewed_chapters,
+      skripte_mastered_chapters: p.skripte_mastered_chapters,
+      vjezbe_accuracy: p.vjezbe_total_attempts > 0 ? p.vjezbe_accuracy : null,
+      simulator_best_score: p.simulator_best_score,
     })),
-    sim_attempts: simAttempts,
+    sim_attempts: simAttempts.map(({ score_pct, created_at }) => ({ score_pct, created_at })),
     activity,
     last_active_at: lastActiveMerged?.toISOString() || null,
     days_inactive: daysInactiveMerged,

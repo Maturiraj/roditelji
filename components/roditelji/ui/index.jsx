@@ -3,10 +3,12 @@
 // Shared UI primitives for parent portal
 
 // ── ProgressBar ───────────────────────────────────────────────────────────────
-export function ProgressBar({ value, color, style = {} }) {
+export function ProgressBar({ value, color = 'var(--blue)', style = {} }) {
+  // Uz var(...) se ne može dodati prozirnost, pa gradijent tada ne bi vrijedio.
+  const fill = color.startsWith('var(') ? color : `linear-gradient(90deg,${color},${color}88)`
   return (
     <div className="r-pbar" style={style}>
-      <div className="r-pfill" style={{ width: `${value}%`, background: `linear-gradient(90deg,${color},${color}88)` }} />
+      <div className="r-pfill" style={{ width: `${value}%`, background: fill }} />
     </div>
   )
 }

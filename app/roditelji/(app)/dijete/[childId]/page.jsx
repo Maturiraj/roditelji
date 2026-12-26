@@ -5,6 +5,7 @@ import { useParentContext } from '@/lib/roditelji/parentContext'
 import { useChildDetail } from '@/lib/roditelji/useChildDetail'
 import { PCard, PLabel, PProgressBar, PEmptyState, PSkeleton } from '@/components/roditelji/ui'
 import { formatMinutes, formatRelativeDate, sectionLabel } from '@/lib/roditelji/parentHelpers'
+import { NEMA_PODATAKA } from '@/lib/roditelji/napredak'
 
 export default function DijeteDetailPage() {
   const params    = useParams()
@@ -81,44 +82,25 @@ export default function DijeteDetailPage() {
           )}
         </PCard>
 
-        {/* Checklist + Plan */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          {/* Checklist */}
-          <PCard>
-            <PLabel>✅ Checklist prijave</PLabel>
-            <div style={{ fontSize: 28, fontWeight: 900, color: 'var(--blue)', lineHeight: 1 }}>
-              {data.checklistDone}
-              <span style={{ fontSize: 15, color: 'var(--muted)', fontWeight: 600 }}>/{data.checklistTotal}</span>
-            </div>
-            {data.checklistTotal > 0 && (
-              <PProgressBar
-                pct={Math.round((data.checklistDone / data.checklistTotal) * 100)}
-                style={{ marginTop: 10 }}
-              />
-            )}
-            {data.checklistTotal === 0 && (
-              <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 6 }}>Nema checklist stavki.</div>
-            )}
-          </PCard>
-
-          {/* Plan */}
-          <PCard>
-            <PLabel>📚 Plan učenja</PLabel>
-            {data.plan ? (
-              <>
-                <div style={{ fontSize: 28, fontWeight: 900, color: 'var(--violet)', lineHeight: 1 }}>
-                  {data.plan.pct}%
-                </div>
-                <div style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 8 }}>
-                  {data.plan.completed}/{data.plan.total} tjedana
-                </div>
-                <PProgressBar pct={data.plan.pct} color="var(--violet)" />
-              </>
-            ) : (
-              <div style={{ fontSize: 12, color: 'var(--muted)' }}>{name} još nema plan učenja.</div>
-            )}
-          </PCard>
-        </div>
+        {/* Plan */}
+        <PCard>
+          <PLabel>📚 Plan učenja</PLabel>
+          {data.plan?.unavailable ? (
+            <div style={{ fontSize: 12, color: 'var(--muted)' }}>Pregled plana trenutačno nije dostupan.</div>
+          ) : !data.plan ? (
+            <div style={{ fontSize: 12, color: 'var(--muted)' }}>{name} još nema plan učenja.</div>
+          ) : data.plan.pct === null ? (
+            <div style={{ fontSize: 12, color: 'var(--muted)' }}>{NEMA_PODATAKA}</div>
+          ) : (
+            <>
+              <div style={{ fontSize: 28, fontWeight: 900, color: 'var(--violet)', lineHeight: 1 }}>
+                {data.plan.pct}%
+              </div>
+              <div style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 8 }}>izvršeno</div>
+              <PProgressBar pct={data.plan.pct} color="var(--violet)" />
+            </>
+          )}
+        </PCard>
       </div>
     </div>
   )
