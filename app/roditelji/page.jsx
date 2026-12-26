@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Footer from "@/components/layout/Footer";
 import { isParentLinkingV2Enabled } from "@/lib/config/featureFlags";
+import { SUMMER_EXAMS_START, formatLongDate } from "@/lib/roditelji/useParentRokovi";
 
 // ─── SVG Icons ────────────────────────────────────────────────────────────────
 const IcoDashboard = () => (
@@ -520,7 +521,7 @@ export default function RoditeljiPage() {
               <div style={{ position: "relative", zIndex: 1 }}>
                 <div style={{ display: "inline-flex", alignItems: "center", gap: 7, padding: "6px 14px", borderRadius: 99, background: "rgba(251,113,133,0.12)", border: "1px solid rgba(251,113,133,0.25)", marginBottom: 22 }}>
                   <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#fb7185", boxShadow: "0 0 8px #fb7185", animation: "pulse 2s ease-in-out infinite" }} />
-                  <span style={{ fontSize: 12, fontWeight: 700, color: "#fb7185", letterSpacing: ".08em", textTransform: "uppercase" }}>Matura počinje 1. lipnja 2026.</span>
+                  <span style={{ fontSize: 12, fontWeight: 700, color: "#fb7185", letterSpacing: ".08em", textTransform: "uppercase" }}>Matura počinje {formatLongDate(SUMMER_EXAMS_START)}</span>
                 </div>
 
                 <h2 className="d2" style={{ marginBottom: 16, maxWidth: 540, margin: "0 auto 16px" }}>
