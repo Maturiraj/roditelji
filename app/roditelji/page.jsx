@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Footer from "@/components/layout/Footer";
+import { getPrice } from "@/lib/billing/plans";
 import { isParentLinkingV2Enabled } from "@/lib/config/featureFlags";
 import { SUMMER_EXAMS_START, formatLongDate } from "@/lib/roditelji/useParentRokovi";
 
@@ -116,7 +117,7 @@ const COMPARE = [
   },
   {
     label: "Maturiraj.hr Pro",
-    price: "19,99 €",
+    price: `${getPrice("pro").perMonth} €`,
     per: "mjesečno",
     color: "var(--blue)",
     items: ["24/7", "Online, odmah", "Uči kad mu odgovara", "Roditeljski dashboard"],
