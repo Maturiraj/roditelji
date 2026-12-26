@@ -43,7 +43,11 @@ export default function PostavkePage() {
     setPortalBusy(true)
     setPortalError(null)
     try {
-      const res = await fetch('/api/stripe/portal', { method: 'POST' })
+      const res = await fetch('/api/stripe/portal', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ returnTo: '/roditelji/postavke' }),
+      })
       const data = await res.json().catch(() => ({}))
       if (!res.ok || !data.url) throw new Error(data.error || 'Portal pretplate trenutno nije dostupan.')
       window.location.assign(data.url)
