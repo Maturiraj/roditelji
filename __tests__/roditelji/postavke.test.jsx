@@ -21,7 +21,22 @@ describe('postavke roditelja', () => {
     fireEvent.click(screen.getByRole('button', { name: /portal pretplate/i }))
 
     expect((await screen.findByRole('alert')).textContent).toBe('Nema aktivne pretplate.')
-    expect(fetchMock).toHaveBeenCalledWith('/api/stripe/portal', { method: 'POST' })
+    expect(fetchMock).toHaveBeenCalledWith('/api/stripe/portal', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ returnTo: '/roditelji/postavke' }),
+    })
+  })
+
+  it('otvara adresu portala koju vrati poslužitelj', async () => {
+    const assign = vi.fn()
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ url: 'https://billing.example/p' }) }))
+    vi.stubGlobal('location', { assign })
+
+    render(<PostavkePage />)
+    fireEvent.click(screen.getByRole('button', { name: /portal pretplate/i }))
+
+    await vi.waitFor(() => expect(assign).toHaveBeenCalledWith('https://billing.example/p'))
   })
 
   it('ne nudi prekidač za izvještaj koji se ne šalje', () => {
