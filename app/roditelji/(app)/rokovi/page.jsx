@@ -1,7 +1,7 @@
 'use client'
 
 import { useParentContext } from '@/lib/roditelji/parentContext'
-import { useParentRokovi } from '@/lib/roditelji/useParentRokovi'
+import { SCHOOL_YEAR, useParentRokovi } from '@/lib/roditelji/useParentRokovi'
 import { PCard, PBadge, PEmptyState, PSkeleton } from '@/components/roditelji/ui'
 
 const TYPE_ICON = { deadline: '📋', exam: '📝', result: '🏆' }
@@ -23,7 +23,7 @@ export default function RokoviPage() {
     <div>
       <h1 style={styles.title}>Rokovi i datumi</h1>
       <p style={{ fontSize: 13, color: 'var(--muted)', marginBottom: 24, lineHeight: 1.6 }}>
-        Svi ključni datumi državne mature za školsku godinu 2025./2026.
+        Svi ključni datumi državne mature za školsku godinu {SCHOOL_YEAR}
       </p>
 
       {upcoming.length === 0 && (
