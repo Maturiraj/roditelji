@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { useParentContext } from '@/lib/roditelji/parentContext'
@@ -11,34 +11,10 @@ export default function PostavkePage() {
   const router    = useRouter()
   const { linkedChildren, parentReady, loading, refetch } = useParentContext()
   const [removing, setRemoving] = useState(null) // childEmail being removed
-  const [digestEnabled, setDigestEnabled] = useState(true)
-  const [saving, setSaving] = useState(false)
+  const [portalBusy, setPortalBusy] = useState(false)
+  const [portalError, setPortalError] = useState(null)
 
   const supabase = createClient()
-
-  useEffect(() => {
-    async function loadPrefs() {
-      const { data: { user } } = await supabase.auth.getUser()
-      if (!user) return
-      const { data } = await supabase
-        .from('parent_preferences')
-        .select('digest_enabled')
-        .eq('parent_id', user.id)
-        .single()
-      if (data) setDigestEnabled(data.digest_enabled)
-    }
-    loadPrefs()
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
-
-  const savePrefs = async () => {
-    setSaving(true)
-    const { data: { user } } = await supabase.auth.getUser()
-    if (!user) return
-    await supabase
-      .from('parent_preferences')
-      .upsert({ parent_id: user.id, digest_enabled: digestEnabled })
-    setSaving(false)
-  }
 
   const removeChild = async (child) => {
     const childEmail = child.email
@@ -61,6 +37,20 @@ export default function PostavkePage() {
       .eq('child_email', childEmail)
     await refetch()
     setRemoving(null)
+  }
+
+  const openPortal = async () => {
+    setPortalBusy(true)
+    setPortalError(null)
+    try {
+      const res = await fetch('/api/stripe/portal', { method: 'POST' })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || !data.url) throw new Error(data.error || 'Portal pretplate trenutno nije dostupan.')
+      window.location.assign(data.url)
+    } catch (e) {
+      setPortalError(e.message)
+      setPortalBusy(false)
+    }
   }
 
   const handleLogout = async () => {
@@ -114,25 +104,9 @@ export default function PostavkePage() {
       {/* ── Obavijesti ─────────────────────────────────────────────── */}
       <PCard style={{ marginBottom: 16 }}>
         <PLabel>Tjedni email digest</PLabel>
-        <div style={styles.toggle}>
-          <div>
-            <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)' }}>
-              Tjedni izvještaj na email
-            </div>
-            <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 2, lineHeight: 1.5 }}>
-              Primajte sažetak napretka svakog ponedjeljka.
-            </div>
-          </div>
-          <button
-            onClick={() => setDigestEnabled(v => !v)}
-            style={{ ...styles.toggleBtn, background: digestEnabled ? 'rgba(75,123,255,0.15)' : 'rgba(255,255,255,0.06)', borderColor: digestEnabled ? 'rgba(75,123,255,0.4)' : 'var(--bdr)' }}
-          >
-            <span style={{ ...styles.toggleThumb, transform: digestEnabled ? 'translateX(20px)' : 'translateX(2px)', background: digestEnabled ? 'var(--blue)' : 'var(--muted)' }} />
-          </button>
+        <div style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.6 }}>
+          Tjedni izvještaj na email još nije dostupan.
         </div>
-        <button onClick={savePrefs} disabled={saving} style={styles.saveBtn}>
-          {saving ? 'Sprema...' : 'Spremi postavke'}
-        </button>
       </PCard>
 
       {/* ── Pretplata ──────────────────────────────────────────────── */}
@@ -141,12 +115,12 @@ export default function PostavkePage() {
         <div style={{ fontSize: 13, color: 'var(--muted)', marginBottom: 12, lineHeight: 1.6 }}>
           Upravljajte trenutnom pretplatom — promjena plana, otkazivanje, fakture.
         </div>
-        <a
-          href="/api/stripe/portal"
-          style={styles.stripeLink}
-        >
-          Otvori portal pretplate →
-        </a>
+        <button onClick={openPortal} disabled={portalBusy} style={styles.stripeLink}>
+          {portalBusy ? 'Otvaram...' : 'Otvori portal pretplate →'}
+        </button>
+        {portalError && (
+          <div role="alert" style={{ fontSize: 13, color: 'var(--red)', marginTop: 10 }}>{portalError}</div>
+        )}
       </PCard>
 
       {/* ── Logout ─────────────────────────────────────────────────── */}
@@ -208,43 +182,6 @@ const styles = {
     cursor:        'pointer',
     width:         '100%',
   },
-  toggle: {
-    display:        'flex',
-    alignItems:     'center',
-    justifyContent: 'space-between',
-    gap:             12,
-    marginBottom:   14,
-  },
-  toggleBtn: {
-    width:        44,
-    height:       24,
-    borderRadius:  99,
-    border:        '1px solid',
-    background:   'transparent',
-    cursor:        'pointer',
-    position:      'relative',
-    flexShrink:    0,
-    padding:       0,
-    transition:    'background 0.2s, border-color 0.2s',
-  },
-  toggleThumb: {
-    position:   'absolute',
-    top:         2,
-    width:       18,
-    height:      18,
-    borderRadius: '50%',
-    transition: 'transform 0.2s, background 0.2s',
-  },
-  saveBtn: {
-    padding:      '9px 18px',
-    borderRadius:  10,
-    border:        'none',
-    background:   'rgba(75,123,255,0.12)',
-    color:        'var(--blue)',
-    fontSize:      13,
-    fontWeight:    700,
-    cursor:        'pointer',
-  },
   stripeLink: {
     display:        'inline-block',
     padding:        '9px 18px',
@@ -254,7 +191,7 @@ const styles = {
     color:          'var(--text)',
     fontSize:        13,
     fontWeight:      600,
-    textDecoration:  'none',
+    cursor:          'pointer',
   },
   logoutBtn: {
     display:     'block',
