@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation'
 import { useParentContext } from '@/lib/roditelji/parentContext'
 import { rizikStyle, tipColor, childScore } from '@/lib/roditelji/roditeljiUtils'
 import { ProgressBar, StatCard, SectionTitle } from '@/components/roditelji/ui'
+import { NEMA_PODATAKA, formatPostotak } from '@/lib/roditelji/napredak'
 
 export default function PregledPage() {
   const router = useRouter()
@@ -19,6 +20,7 @@ export default function PregledPage() {
   const snage  = child.predmeti.filter(p => p.prog >= 80)
   const rizicni = child.predmeti.filter(p => p.rizik)
   const score  = childScore(child)
+  const bezPodataka = score === null && warns.length === 0
 
   return (
     <div className="r-fi">
@@ -37,10 +39,10 @@ export default function PregledPage() {
 
       {/* Stat cards */}
       <div className="r-sg">
-        <StatCard label="Ukupna točnost"     value={`${child.ukupno}%`}  sub={`${child.tjedni} tjedana aktivno`}      color="var(--green)" glow="rgba(62,207,110,.26)"  delay={0} />
+        <StatCard label="Ukupni napredak"     value={child.ukupno === null ? '—' : `${child.ukupno}%`}  sub={child.ukupno === null ? NEMA_PODATAKA : `${child.tjedni} tjedana aktivno`}      color="var(--green)" glow="rgba(62,207,110,.26)"  delay={0} />
         <StatCard label="Učenje ovaj tjedan"  value={`${totalH}h`}       sub={`${activeDays}/7 aktivnih dana`}         color="var(--blue)"  glow="rgba(75,123,255,.26)"  delay={.07} />
         <StatCard label="Zadataka riješeno"   value={child.zadaci}       sub="svi predmeti"                            color="var(--teal)"  glow="rgba(45,207,190,.26)"  delay={.14} />
-        <StatCard label="Pažnja"              value={warns.length === 0 ? '✓ OK' : warns.length} sub={warns.length === 0 ? 'Sve u redu' : 'aktualnih upozorenja'} color={warns.length > 0 ? 'var(--red)' : 'var(--green)'} glow={warns.length > 0 ? 'rgba(248,113,113,.26)' : 'rgba(62,207,110,.26)'} delay={.21} />
+        <StatCard label="Pažnja"              value={bezPodataka ? '—' : warns.length === 0 ? '✓ OK' : warns.length} sub={bezPodataka ? NEMA_PODATAKA : warns.length === 0 ? 'Sve u redu' : 'aktualnih upozorenja'} color={warns.length > 0 ? 'var(--red)' : bezPodataka ? 'var(--muted)' : 'var(--green)'} glow={warns.length > 0 ? 'rgba(248,113,113,.26)' : 'rgba(62,207,110,.26)'} delay={.21} />
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1.35fr 1fr', gap: 16 }} className="r-two-col">
@@ -48,7 +50,7 @@ export default function PregledPage() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           {/* Predmeti */}
           <div className="r-card" style={{ padding: '22px 22px 18px' }}>
-            <SectionTitle right={`Prosjek: ${score}%`}>Napredak po predmetima</SectionTitle>
+            <SectionTitle right={score === null ? NEMA_PODATAKA : `Prosjek: ${score}%`}>Napredak po predmetima</SectionTitle>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {child.predmeti.map((p, i) => {
                 const rs = rizikStyle(p.rizik)
@@ -61,13 +63,13 @@ export default function PregledPage() {
                         {rs && <span style={{ fontSize: 10, fontWeight: 700, color: rs.color, background: rs.bg, border: `1px solid ${rs.border}`, padding: '1px 7px', borderRadius: 99 }}>{p.rizik}</span>}
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
-                        <span style={{ fontSize: 13, fontWeight: 700, color: p.color }}>{p.prog}%</span>
+                        <span style={{ fontSize: 13, fontWeight: 700, color: p.prog === null ? 'var(--muted)' : p.color }}>{formatPostotak(p.prog)}</span>
                         <span style={{ fontSize: 12, fontWeight: 600, color: p.trend > 0 ? 'var(--green)' : p.trend < 0 ? 'var(--red)' : 'var(--muted)' }}>
                           {p.trend > 0 ? `↑+${p.trend}%` : p.trend < 0 ? `↓${p.trend}%` : '—'}
                         </span>
                       </div>
                     </div>
-                    <ProgressBar value={p.prog} color={p.color} />
+                    {p.prog !== null && <ProgressBar value={p.prog} color={p.color} />}
                   </div>
                 )
               })}
@@ -157,7 +159,7 @@ export default function PregledPage() {
           <div style={{ padding: '16px 18px', background: 'rgba(62,207,110,.05)', border: '1px solid rgba(62,207,110,.12)', borderRadius: 14 }}>
             <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--green)', marginBottom: 5 }}>💚 Pratimo za vas</div>
             <div style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.8 }}>
-              Ne morate sami pratiti sve. Obavijest dobijate samo kad nešto zahtijeva vašu pažnju. Sve ostalo je u redu.
+              {score === null ? 'Procjena napretka pojavit će se kad budu zabilježeni prvi rezultati.' : 'Ne morate sami pratiti sve. Obavijest dobijate samo kad nešto zahtijeva vašu pažnju. Sve ostalo je u redu.'}
             </div>
           </div>
 
