@@ -12,12 +12,6 @@ const IcoDashboard = () => (
     <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
   </svg>
 );
-const IcoBell = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-  </svg>
-);
 const IcoTarget = () => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
@@ -65,17 +59,8 @@ const FEATURES = [
     bg: "rgba(192,132,252,0.10)",
     border: "rgba(192,132,252,0.22)",
     title: "Roditeljski dashboard",
-    desc: "Pratite napredak djeteta u realnom vremenu — prepokrivenost gradiva, slabi predmeti, tjedni ritam.",
+    desc: "Pratite napredak djeteta — prepokrivenost gradiva, slabi predmeti, tjedni ritam.",
     cta: "dashboard",
-  },
-  {
-    Icon: IcoBell,
-    color: "#e9b446",
-    bg: "rgba(233,180,70,0.10)",
-    border: "rgba(233,180,70,0.22)",
-    title: "Tjedna obavijest",
-    desc: "Tjedno izvješće na email — napredak, rizici, preporuka roditelja. Bez zadiranja, samo bitno.",
-    cta: null,
   },
   {
     Icon: IcoTarget,
@@ -92,7 +77,7 @@ const FEATURES = [
     bg: "rgba(75,123,255,0.10)",
     border: "rgba(75,123,255,0.22)",
     title: "AI profesor 24/7",
-    desc: "Dijete ne čeka privatnog učitelja. Točan, personaliziran odgovor u sekundi, na hrvatskom.",
+    desc: "Dijete ne čeka privatnog učitelja. Personaliziran odgovor na hrvatskom.",
     cta: null,
   },
   {
@@ -130,8 +115,8 @@ const COMPARE = [
     price: "19,99 €",
     per: "mjesečno",
     color: "var(--blue)",
-    items: ["Svih 24 predmeta", "Neograničeno, 24/7", "Online, odmah", "Uči kad mu odgovara", "Roditeljski dashboard"],
-    ok: [true, true, true, true, true],
+    items: ["24/7", "Online, odmah", "Uči kad mu odgovara", "Roditeljski dashboard"],
+    ok: [true, true, true, true],
     hi: true,
     badge: "Najpametnije",
   },
@@ -186,7 +171,7 @@ export default function RoditeljiPage() {
           <div style={{ position: "absolute", inset: 0, backgroundImage: "radial-gradient(rgba(192,132,252,.04) 1px,transparent 1px)", backgroundSize: "48px 48px", zIndex: 0 }} />
 
           <div className="wrap" style={{ paddingTop: 110, paddingBottom: 90, position: "relative", zIndex: 1, width: "100%" }}>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 60, alignItems: "center" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,360px),1fr))", gap: 60, alignItems: "center" }}>
 
               {/* LEFT */}
               <div>
@@ -195,9 +180,6 @@ export default function RoditeljiPage() {
                   <div className="badge" style={{ background: "rgba(192,132,252,.1)", border: "1px solid rgba(192,132,252,.25)", color: "#c084fc", animation: "badge-pop .6s ease both" }}>
                     <span style={{ animation: "pulse 2s ease-in-out infinite" }}>●</span>
                     Za roditelje · Pro
-                  </div>
-                  <div style={{ display: "flex", alignItems: "center", gap: 5, padding: "4px 11px", borderRadius: 99, background: "rgba(233,180,70,.08)", border: "1px solid rgba(233,180,70,.2)" }}>
-                    <span style={{ fontSize: 11, fontWeight: 700, color: "var(--gold)" }}>267+ aktivnih obitelji</span>
                   </div>
                 </div>
 
@@ -215,7 +197,7 @@ export default function RoditeljiPage() {
 
                 <p className="up" style={{ animationDelay: ".12s", fontSize: 17, lineHeight: 1.85, color: "var(--muted)", marginBottom: 34, maxWidth: 460 }}>
                   Vaše dijete priprema maturu. Maturiraj.hr vam daje uvid bez zadiranja —
-                  napredak, rizici, rokovi i tjedna preporuka. <strong style={{ color: "var(--text)" }}>Sve na jednom mjestu.</strong>
+                  napredak, rizici, rokovi i preporuke. <strong style={{ color: "var(--text)" }}>Sve na jednom mjestu.</strong>
                 </p>
 
                 <div className="up" style={{ animationDelay: ".18s", display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 18 }}>
@@ -231,8 +213,6 @@ export default function RoditeljiPage() {
                 <div className="trust-strip up" style={{ animationDelay: ".24s" }}>
                   {[
                     { ico: "✓", txt: "Bez zadiranja u privatnost" },
-                    { ico: "✓", txt: "Real-time ažuriranje" },
-                    { ico: "✓", txt: "GDPR · Hrvatska" },
                   ].map(({ ico, txt }) => (
                     <div key={txt} className="trust-item">
                       <span style={{ color: "var(--green)", fontWeight: 700, fontSize: 13 }}>{ico}</span>{txt}
@@ -241,7 +221,7 @@ export default function RoditeljiPage() {
                 </div>
               </div>
 
-              {/* RIGHT — live dashboard preview card */}
+              {/* RIGHT — primjer prikaza s izmišljenim podacima */}
               <div className="up" style={{ animationDelay: ".14s" }}>
                 <div style={{
                   background: "var(--s1)", border: "1px solid rgba(192,132,252,.22)", borderRadius: 24,
@@ -250,6 +230,8 @@ export default function RoditeljiPage() {
                 }}>
                   {/* Gradient top bar */}
                   <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 2, background: "linear-gradient(90deg,transparent,#c084fc,#e9b446,transparent)" }} />
+
+                  <div style={{ fontSize: 11, fontWeight: 700, color: "var(--muted)", letterSpacing: ".08em", textTransform: "uppercase", marginBottom: 14 }}>Primjer prikaza</div>
 
                   {/* Child header */}
                   <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 22 }}>
@@ -312,27 +294,6 @@ export default function RoditeljiPage() {
         </section>
 
         {/* ═══════════════════════════════════════════════════════════════
-            STATS STRIP
-        ═══════════════════════════════════════════════════════════════ */}
-        <section style={{ borderTop: "1px solid var(--bdr)", borderBottom: "1px solid var(--bdr)", padding: "32px 0", background: "var(--s1)" }}>
-          <div className="wrap">
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 0 }}>
-              {[
-                { n: "267+", l: "aktivnih obitelji", c: "#c084fc" },
-                { n: "Real‑time", l: "ažuriranje dashboarda", c: "var(--gold)" },
-                { n: "Tjedno", l: "izvješće na email", c: "#34d399" },
-                { n: "24/7", l: "dostupnost za dijete", c: "#4b7bff" },
-              ].map(({ n, l, c }, i) => (
-                <div key={l} style={{ textAlign: "center", padding: "8px 20px", borderRight: i < 3 ? "1px solid var(--bdr)" : "none" }}>
-                  <div style={{ fontFamily: "var(--fh)", fontSize: 28, fontWeight: 900, color: c, lineHeight: 1, marginBottom: 5 }}>{n}</div>
-                  <div style={{ fontSize: 13, color: "var(--muted)" }}>{l}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ═══════════════════════════════════════════════════════════════
             FEATURES GRID
         ═══════════════════════════════════════════════════════════════ */}
         <section style={{ padding: "100px 0", background: "var(--bg)", position: "relative", overflow: "hidden" }}>
@@ -349,7 +310,7 @@ export default function RoditeljiPage() {
               </p>
             </div>
 
-            <div className="reveal reveal-up" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 18 }}>
+            <div className="reveal reveal-up" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,280px),1fr))", gap: 18 }}>
               {FEATURES.map(({ Icon, color, bg, border, title, desc, cta }) => (
                 <div
                   key={title}
@@ -375,54 +336,15 @@ export default function RoditeljiPage() {
         </section>
 
         {/* ═══════════════════════════════════════════════════════════════
-            TESTIMONIAL + HOW IT WORKS
+            HOW IT WORKS
         ═══════════════════════════════════════════════════════════════ */}
         <section style={{ padding: "80px 0", background: "var(--s1)", borderTop: "1px solid var(--bdr)", position: "relative", overflow: "hidden" }}>
           <div style={{ position: "absolute", bottom: 0, left: "-5%", width: 500, height: 500, background: "radial-gradient(circle,rgba(192,132,252,.05),transparent 65%)", pointerEvents: "none" }} />
           <div className="wrap">
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48, alignItems: "center" }}>
-
-              {/* Testimonial */}
-              <div className="reveal reveal-left">
-                <div style={{ position: "relative", background: "var(--bg)", border: "1px solid rgba(233,180,70,.2)", borderRadius: 24, padding: "32px 30px", boxShadow: "0 0 0 1px rgba(233,180,70,.06), 0 24px 60px rgba(233,180,70,.06)" }}>
-                  <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 2, background: "linear-gradient(90deg,transparent,#e9b446,transparent)", borderRadius: "24px 24px 0 0" }} />
-                  <div style={{ fontFamily: "var(--fh)", fontSize: 56, color: "var(--gold)", lineHeight: 0.7, marginBottom: 20, opacity: 0.5 }}>&ldquo;</div>
-                  <p style={{ fontSize: 16, lineHeight: 1.85, color: "var(--text)", marginBottom: 24, fontStyle: "italic" }}>
-                    Uložila sam u Maturiraj.hr umjesto u još jednog privatnog učitelja. Kći je imala pristup svim predmetima 24/7 — a ja sam pratila napredak bez da sam je stresirala s pitanjima.
-                  </p>
-                  <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-                    <div style={{ width: 46, height: 46, borderRadius: "50%", background: "linear-gradient(135deg,var(--gold),#f5d170)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--fh)", fontSize: 18, fontWeight: 900, color: "#160d00", flexShrink: 0 }}>M</div>
-                    <div style={{ flex: 1 }}>
-                      <div style={{ fontWeight: 800, fontSize: 14 }}>Maja P.</div>
-                      <div style={{ fontSize: 12, color: "var(--muted)" }}>Mama maturantice · Zagreb → MEF</div>
-                    </div>
-                    <div style={{ textAlign: "right" }}>
-                      <div style={{ fontFamily: "var(--fh)", fontSize: 28, fontWeight: 900, color: "var(--green)", lineHeight: 1 }}>189</div>
-                      <div style={{ fontSize: 11, color: "var(--muted)" }}>/ 200 bod.</div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Second testimonial */}
-                <div className="reveal reveal-left" style={{ marginTop: 16 }}>
-                  <div style={{ background: "var(--bg)", border: "1px solid rgba(192,132,252,.15)", borderRadius: 20, padding: "22px 24px" }}>
-                    <div style={{ fontFamily: "var(--fh)", fontSize: 36, color: "#c084fc", lineHeight: 0.7, marginBottom: 14, opacity: 0.5 }}>&ldquo;</div>
-                    <p style={{ fontSize: 14, lineHeight: 1.8, color: "var(--text)", marginBottom: 16, fontStyle: "italic" }}>
-                      Svaki ponedjeljak dobijem izvješće. Vidim odmah što je slabo bez da moram pitati. Napokon se osjećam kao da nešto mogu učiniti.
-                    </p>
-                    <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                      <div style={{ width: 38, height: 38, borderRadius: "50%", background: "linear-gradient(135deg,#c084fc,#7c3aed)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--fh)", fontSize: 16, fontWeight: 900, color: "#fff", flexShrink: 0 }}>I</div>
-                      <div>
-                        <div style={{ fontWeight: 700, fontSize: 13 }}>Ivan K.</div>
-                        <div style={{ fontSize: 11, color: "var(--muted)" }}>Tata maturanta · Split → FESB</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div style={{ maxWidth: 620, margin: "0 auto" }}>
 
               {/* How it works steps */}
-              <div className="reveal reveal-right">
+              <div className="reveal reveal-up">
                 <div className="eye" style={{ marginBottom: 14 }}>Kako funkcionira</div>
                 <h2 className="d3" style={{ marginBottom: 32, lineHeight: 1.2 }}>
                   Postavljeno za <span className="g-gold">5 minuta.</span><br />
@@ -431,9 +353,8 @@ export default function RoditeljiPage() {
 
                 {[
                   { n: "01", color: "#c084fc", title: "Povežeš dijete", desc: "Dijete prihvati poziv — vi odmah dobivate pristup roditeljskom pregledu." },
-                  { n: "02", color: "var(--gold)", title: "Dashboard se puni", desc: "Čim dijete počne vježbati, vi vidite napredak po predmetima u realnom vremenu." },
-                  { n: "03", color: "#34d399", title: "Tjedni report stigla", desc: "Ponedjeljkom dobivate kratko izvješće: što je dobro, što zabrinjava, što napraviti." },
-                  { n: "04", color: "#4b7bff", title: "Mirno dišete", desc: "Mate uvid. Ne morate pitati. Ne morate stresirati. Znate." },
+                  { n: "02", color: "#e9b446", title: "Dashboard se puni", desc: "Čim dijete počne vježbati, vi vidite napredak po predmetima." },
+                  { n: "03", color: "#34d399", title: "Mirno dišete", desc: "Imate uvid. Ne morate pitati. Ne morate stresirati. Znate." },
                 ].map(({ n, color, title, desc }) => (
                   <div key={n} style={{ display: "flex", gap: 18, marginBottom: 26, alignItems: "flex-start" }}>
                     <div style={{ minWidth: 42, height: 42, borderRadius: 12, background: `${color}14`, border: `1px solid ${color}28`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--fh)", fontSize: 14, fontWeight: 900, color, flexShrink: 0 }}>{n}</div>
@@ -465,12 +386,9 @@ export default function RoditeljiPage() {
               <h2 className="d2" style={{ marginBottom: 14 }}>
                 Koliko košta <span className="g-blue">priprema za maturu?</span>
               </h2>
-              <p style={{ color: "var(--muted)", fontSize: 15, maxWidth: 480, margin: "0 auto", lineHeight: 1.8 }}>
-                Usporedite sami. Jedna privatna instrukcija = <strong style={{ color: "var(--text)" }}>2 mjeseca Maturiraj.hr Pro</strong>.
-              </p>
             </div>
 
-            <div className="reveal reveal-up" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 18, maxWidth: 860, margin: "0 auto 40px" }}>
+            <div className="reveal reveal-up" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,240px),1fr))", gap: 18, maxWidth: 860, margin: "0 auto 40px" }}>
               {COMPARE.map(({ label, price, per, color, items, ok, hi, badge }) => (
                 <div
                   key={label}
@@ -502,10 +420,6 @@ export default function RoditeljiPage() {
                 </div>
               ))}
             </div>
-
-            <p className="reveal reveal-up" style={{ textAlign: "center", fontSize: 14, color: "var(--muted)", maxWidth: 480, margin: "0 auto" }}>
-              Za cijenu jedne kave tjedno imaš sve predmete, arhivu 15 godina zadataka i AI profesora.
-            </p>
           </div>
         </section>
 
@@ -514,7 +428,7 @@ export default function RoditeljiPage() {
         ═══════════════════════════════════════════════════════════════ */}
         <section style={{ padding: "80px 0 110px", background: "var(--s1)", borderTop: "1px solid var(--bdr)" }}>
           <div className="wrap">
-            <div className="reveal reveal-up" style={{ background: "linear-gradient(135deg,rgba(192,132,252,.07),rgba(233,180,70,.07))", border: "1px solid rgba(192,132,252,.2)", borderRadius: 28, padding: "52px 56px", textAlign: "center", position: "relative", overflow: "hidden" }}>
+            <div className="reveal reveal-up" style={{ background: "linear-gradient(135deg,rgba(192,132,252,.07),rgba(233,180,70,.07))", border: "1px solid rgba(192,132,252,.2)", borderRadius: 28, padding: "clamp(32px,8vw,52px) clamp(20px,7vw,56px)", textAlign: "center", position: "relative", overflow: "hidden" }}>
               <div style={{ position: "absolute", inset: 0, backgroundImage: "radial-gradient(rgba(192,132,252,.04) 1px,transparent 1px)", backgroundSize: "28px 28px", pointerEvents: "none" }} />
               <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 2, background: "linear-gradient(90deg,transparent,#c084fc,transparent)" }} />
               <div style={{ position: "relative", zIndex: 1 }}>
@@ -528,7 +442,7 @@ export default function RoditeljiPage() {
                   <span style={{ color: "#fb7185" }}>ne može se nadoknaditi.</span>
                 </h2>
                 <p style={{ color: "var(--muted)", fontSize: 15, lineHeight: 1.8, maxWidth: 480, margin: "0 auto 36px" }}>
-                  Maturanti koji počnu <strong style={{ color: "var(--text)" }}>3+ mjeseca ranije</strong> ostvaruju prosječno 23% bolje rezultate. Dajte djetetu pravi alat — i sebi mir.
+                  Dajte djetetu pravi alat — i sebi mir.
                 </p>
 
                 <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap", marginBottom: 22 }}>
