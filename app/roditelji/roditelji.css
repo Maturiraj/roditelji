@@ -186,3 +186,6 @@
 @media(max-width:380px){
   .r-sg{grid-template-columns:1fr}
 }
+
+/* Koriste ga statusi »Pažnja« i upozorenja. */
+:root{--amber:#f59e0b}
