@@ -88,7 +88,7 @@ describe('adaptChild — full realistic payload', () => {
     const c = adaptChild(fullDashboard(), 0)
     expect(c.aktivnost).toHaveLength(7)
     c.aktivnost.forEach(h => expect(typeof h).toBe('number'))
-    expect(c.zadaci).toBe(48 + 8 + 60)
+    expect(c.zadaci).toBeUndefined() // roditelj vidi samo postotke
     expect(c.ukupno).toBeGreaterThan(0)
     expect(c.ukupno).toBeLessThanOrEqual(100)
     expect(Array.isArray(c.sections)).toBe(true)
