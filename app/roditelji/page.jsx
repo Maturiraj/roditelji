@@ -101,14 +101,17 @@ const FEATURES = [
   },
 ];
 
+// Raspon javnih cjenika provjerenih 26. 12. 2026.
+// Instrukcije za srednju školu: eMatematika (17 € za 45 min), gradivo.hr (20 €/h), UniMath (35 €/h).
+// Tečajevi (hrvatski, matematika, engleski): Pascal (199–309 €), maXtura (209–319 €), Impuls znanja (220–350 €).
 const COMPARE = [
   {
-    label: "Privatni učitelj",
-    price: "40–80 €",
-    per: "po satu",
+    label: "Online instrukcije",
+    price: "17–35 €",
+    per: "po satu, jedan na jedan",
     color: "var(--red)",
-    items: ["1 predmet", "1–2 sata tjedno", "Putovanje / čekanje", "Raspored fiksan", "Bez roditeljskog uvida"],
-    ok: [false, false, false, false, false],
+    items: ["Jedan predmet po satu", "Plaća se svaki sat", "Termin po dogovoru"],
+    ok: [false, false, false],
     hi: false,
   },
   {
@@ -122,12 +125,12 @@ const COMPARE = [
     badge: "Najpametnije",
   },
   {
-    label: "Pripremni tečaj",
-    price: "200–500 €",
-    per: "po tečaju",
+    label: "Online pripremni tečaj",
+    price: "199–350 €",
+    per: "po obveznom predmetu",
     color: "var(--muted)",
-    items: ["2–3 predmeta", "Fiksni termini", "Putovanje obavezno", "Grupni rad", "Bez personalizacije"],
-    ok: [false, false, false, false, false],
+    items: ["Plaća se svaki predmet", "Termini po rasporedu", "Grupna nastava"],
+    ok: [false, false, false],
     hi: false,
   },
 ];
@@ -421,6 +424,9 @@ export default function RoditeljiPage() {
                 </div>
               ))}
             </div>
+            <p style={{ textAlign: "center", fontSize: 12, color: "var(--muted)", maxWidth: 560, margin: "0 auto", lineHeight: 1.7 }}>
+              Raspon javno objavljenih cijena online instrukcija i priprema, prosinac 2026. Sat traje 45 ili 60 minuta, ovisno o ponuđaču.
+            </p>
           </div>
         </section>
 
