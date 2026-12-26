@@ -2,7 +2,7 @@
 
 import { useParams } from 'next/navigation'
 import { useParentContext } from '@/lib/roditelji/parentContext'
-import { useChildDetail } from '@/lib/roditelji/useChildDetail'
+import { NOT_LINKED, useChildDetail } from '@/lib/roditelji/useChildDetail'
 import { PCard, PLabel, PProgressBar, PEmptyState, PSkeleton } from '@/components/roditelji/ui'
 import { formatMinutes, formatRelativeDate, sectionLabel } from '@/lib/roditelji/parentHelpers'
 import { NEMA_PODATAKA } from '@/lib/roditelji/napredak'
@@ -28,13 +28,16 @@ export default function DijeteDetailPage() {
     )
   }
 
+  // Prekinuta veza nije greška učitavanja: dijete više nije na popisu ili ruta vraća 403.
+  if (!childMeta || error === NOT_LINKED) {
+    return <PEmptyState icon="🔗" title="Dijete više nije povezano" body={NOT_LINKED} />
+  }
+
   if (error) {
     return <PEmptyState icon="⚠️" title="Greška" body={error} />
   }
 
-  if (!data || !childMeta) {
-    return <PEmptyState icon="🔗" title="Dijete nije pronađeno" body="Ova veza više nije aktivna." />
-  }
+  if (!data) return null
 
   const name = childMeta.name
 

@@ -38,6 +38,11 @@ it('clears the previous child detail when selection is removed', async () => {
   expect(view.result.current).toEqual({ data: null, loading: false, error: null });
 });
 
+const fetchWith = response => {
+  pending.get('b').resolve(response);
+  return fetchChildDetail('b');
+};
+
 describe('roditelj čita sažetak', () => {
   const detail = async (response = reply) => {
     pending.get('a').resolve(response);
@@ -65,6 +70,7 @@ describe('roditelj čita sažetak', () => {
 
   it('bez dopuštenja rute javlja grešku', async () => {
     await expect(detail({ ok: false })).rejects.toThrow(/nisu dostupni/);
+    await expect(fetchWith({ ok: false, status: 403 })).rejects.toThrow(/više nije aktivna/);
     expect(mocks.rpc).not.toHaveBeenCalled();
   });
 });
