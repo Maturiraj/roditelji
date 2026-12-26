@@ -4,6 +4,7 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { isParentLinkingV2Enabled } from '@/lib/config/featureFlags'
 import { getEffectiveTier } from '@/lib/billing/getEffectiveTier'
 import { mergeFamilyTier } from '@/lib/family/familyTier'
+import { imaMjera, mjere } from '@/lib/roditelji/napredak'
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 
@@ -16,20 +17,16 @@ function parentV2Disabled() {
 
 function calcPuttingRate(studij, progress) {
   const predmeti = (studij.predmeti || []).map(p => p.toLowerCase().split(' ')[0])
-  const relevant = progress.filter(p => predmeti.includes(p.predmet))
+  // Predmeti bez ijedne zabilježene mjere ne ulaze u prosjek; bez ijednog je null.
+  const relevant = progress.filter(p => predmeti.includes(p.predmet) && imaMjera(p))
   if (relevant.length === 0) return null
 
   const average = relevant.reduce((sum, item) => {
-    const coverage = item.skripte_total_chapters
-      ? (item.skripte_viewed_chapters / item.skripte_total_chapters) * 100 : 0
-    const mastery = item.skripte_total_chapters
-      ? (item.skripte_mastered_chapters / item.skripte_total_chapters) * 100 : 0
-    const accuracy = item.vjezbe_accuracy ?? 0
-    const simulator = item.simulator_best_score ?? 0
-    return sum + (coverage * 0.2 + mastery * 0.25 + accuracy * 0.25 + (simulator > 0 ? simulator * 0.3 : 0))
+    const { gradivo, usvojeno, vjezbe, simulator } = mjere(item)
+    return sum + ((gradivo ?? 0) * 0.2 + (usvojeno ?? 0) * 0.25 + (vjezbe ?? 0) * 0.25 + (simulator ?? 0) * 0.3)
   }, 0) / relevant.length
 
-  return Math.max(5, Math.min(95, Math.round(average)))
+  return Math.min(95, Math.round(average))
 }
 
 // GET /api/parent/child-dashboard/[childId]

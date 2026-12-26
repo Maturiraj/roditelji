@@ -120,7 +120,7 @@ describe('adaptChild — empty / malformed payloads never throw', () => {
     expect(c.aktivnost).toEqual([])
     expect(c.obavijesti).toEqual([])
     expect(c.upcoming).toEqual([])
-    expect(c.ukupno).toBe(0)
+    expect(c.ukupno).toBeNull()
     expect(c.name).toBe('Dijete')
     expect(c.avatar).toBe('D') // initials of the 'Dijete' fallback name
     expect(c.status).toBe('inactive')

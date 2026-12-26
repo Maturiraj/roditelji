@@ -50,7 +50,7 @@ function pendingStub(link) {
     avatar: initials(nm),
     color: '#64748b',
     colorBg: 'rgba(100,116,139,.14)',
-    ukupno: 0,
+    ukupno: null,
     tjedni: 0,
     zadaci: 0,
     satiUkupno: 0,

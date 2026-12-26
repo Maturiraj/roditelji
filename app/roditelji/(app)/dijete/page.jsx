@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useParentContext } from '@/lib/roditelji/parentContext'
 import { rizikStyle, childScore, childStatus } from '@/lib/roditelji/roditeljiUtils'
 import { ProgressBar, SectionTitle, InsightBlock } from '@/components/roditelji/ui'
+import { NEMA_PODATAKA, formatPostotak } from '@/lib/roditelji/napredak'
 
 export default function DijetePage() {
   const { activeChild: child } = useParentContext()
@@ -15,6 +16,9 @@ export default function DijetePage() {
   const maxH   = Math.max(...child.aktivnost, 0.1)
   const status = childStatus(child)
   const score  = childScore(child)
+  const ocijenjeni = child.predmeti.filter(p => p.prog !== null)
+  const jaki   = ocijenjeni.filter(p => p.prog >= 75)
+  const slabi  = ocijenjeni.filter(p => p.prog < 75)
 
   return (
     <div className="r-fi">
@@ -39,7 +43,7 @@ export default function DijetePage() {
           </div>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             {[
-              { v: `${child.ukupno}%`, l: 'točnost',  c: 'var(--green)' },
+              { v: child.ukupno === null ? '—' : `${child.ukupno}%`, l: 'napredak', c: 'var(--green)' },
               { v: child.zadaci,       l: 'zadataka', c: 'var(--blue)' },
               { v: `${child.satiUkupno}h`, l: 'učenja', c: 'var(--gold)' },
             ].map((s, i) => (
@@ -75,12 +79,12 @@ export default function DijetePage() {
                   {rs && <span style={{ fontSize: 10, fontWeight: 700, color: rs.color, background: rs.bg, border: `1px solid ${rs.border}`, padding: '2px 8px', borderRadius: 99 }}>{p.rizik}</span>}
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 9 }}>
-                  <span style={{ fontFamily: 'var(--fh)', fontSize: 26, fontWeight: 900, color: p.color }}>{p.prog}%</span>
+                  <span style={p.prog === null ? { fontSize: 14, fontWeight: 600, color: 'var(--muted)' } : { fontFamily: 'var(--fh)', fontSize: 26, fontWeight: 900, color: p.color }}>{formatPostotak(p.prog)}</span>
                   <span style={{ fontSize: 13, fontWeight: 600, color: p.trend > 0 ? 'var(--green)' : p.trend < 0 ? 'var(--red)' : 'var(--muted)' }}>
                     {p.trend > 0 ? `↑ +${p.trend}%` : p.trend < 0 ? `↓ ${p.trend}%` : '—'} ovaj tjedan
                   </span>
                 </div>
-                <ProgressBar value={p.prog} color={p.color} />
+                {p.prog !== null && <ProgressBar value={p.prog} color={p.color} />}
               </div>
             )
           })}
@@ -125,7 +129,7 @@ export default function DijetePage() {
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }} className="r-two-col">
             <div className="r-card" style={{ padding: '22px 24px' }}>
               <div style={{ fontWeight: 700, fontSize: 14, color: 'var(--green)', marginBottom: 14 }}>✓ Snage</div>
-              {child.predmeti.filter(p => p.prog >= 75).map((p, i) => (
+              {jaki.map((p, i) => (
                 <div key={i} className="r-irow">
                   <div style={{ width: 7, height: 7, borderRadius: '50%', background: p.color, flexShrink: 0 }} />
                   <span style={{ flex: 1, fontSize: 13 }}>{p.name}</span>
@@ -133,11 +137,11 @@ export default function DijetePage() {
                   <span style={{ fontSize: 12, color: 'var(--green)' }}>{p.trend > 0 ? `+${p.trend}%` : ''}</span>
                 </div>
               ))}
-              {child.predmeti.filter(p => p.prog >= 75).length === 0 && <div style={{ fontSize: 13, color: 'var(--muted)' }}>Nema predmeta iznad 75%.</div>}
+              {jaki.length === 0 && <div style={{ fontSize: 13, color: 'var(--muted)' }}>{ocijenjeni.length === 0 ? NEMA_PODATAKA : 'Nema predmeta iznad 75%.'}</div>}
             </div>
             <div className="r-card" style={{ padding: '22px 24px' }}>
               <div style={{ fontWeight: 700, fontSize: 14, color: 'var(--red)', marginBottom: 14 }}>↓ Traže pažnju</div>
-              {child.predmeti.filter(p => p.prog < 75).map((p, i) => {
+              {slabi.map((p, i) => {
                 const rs = rizikStyle(p.rizik)
                 return (
                   <div key={i} className="r-irow">
@@ -148,16 +152,18 @@ export default function DijetePage() {
                   </div>
                 )
               })}
-              {child.predmeti.filter(p => p.prog < 75).length === 0 && <div style={{ fontSize: 13, color: 'var(--green)' }}>Svi predmeti iznad 75%! 🎉</div>}
+              {ocijenjeni.length === 0
+                ? <div style={{ fontSize: 13, color: 'var(--muted)' }}>{NEMA_PODATAKA}</div>
+                : slabi.length === 0 && <div style={{ fontSize: 13, color: 'var(--green)' }}>Svi ocijenjeni predmeti su iznad 75%! 🎉</div>}
             </div>
           </div>
           <div className="r-card" style={{ padding: '22px 24px' }}>
             <SectionTitle>🧠 Što to znači za vas</SectionTitle>
             <InsightBlock items={[
-              { ico: '📊', txt: `${child.firstName} je na ${score}% prosjeka — ${score >= 75 ? 'solidna osnova za pripremu. Konzistentnost je ključna.' : 'ima prostora za napredak. Fokus na slabijim predmetima donosi brze rezultate.'}` },
+              { ico: '📊', txt: score === null ? `${NEMA_PODATAKA} o napretku po predmetima.` : `${child.firstName} je na ${score}% prosjeka — ${score >= 75 ? 'solidna osnova za pripremu. Konzistentnost je ključna.' : 'ima prostora za napredak. Fokus na slabijim predmetima donosi brze rezultate.'}` },
               { ico: '⚡', txt: `${child.aktivnost.filter(h => h > 0).length} od 7 dana je bio aktivan. ${child.aktivnost.filter(h => h > 0).length >= 5 ? 'Odlična konzistentnost — to je najvažnija navika za maturu.' : 'Svaki dodatni dan vježbe stvara momentum. I 20 minuta broji.'}` },
               { ico: '🎯', txt: `Predmeti koji napreduju: ${child.predmeti.filter(p => p.trend > 0).map(p => p.name.split(' ')[0]).join(', ') || '—'}. Pristup tamo funkcionira — primijeniti na slabijima.` },
-              { ico: '💡', txt: 'Slabiji predmeti ne trebaju više sati — trebaju pametniju strukturu i malo ohrabrenja od roditelja.' },
+              ...(score === null ? [] : [{ ico: '💡', txt: 'Slabiji predmeti ne trebaju više sati — trebaju pametniju strukturu i malo ohrabrenja od roditelja.' }]),
             ]} />
           </div>
         </div>
