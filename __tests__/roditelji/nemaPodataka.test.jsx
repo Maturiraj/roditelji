@@ -95,6 +95,16 @@ describe('stvarna nula i stvarna vrijednost', () => {
     expect(adapt({ ...stvarna('kemija'), simulator_best_score: 0 }).predmeti[0].prog).toBe(40)
   })
 
+  it('ruta vraća postotak vježbi bez broja točnih i pokušaja', async () => {
+    mocks.progress = [{ ...stvarna('kemija'), vjezbe_correct: 8 }, prazan('biologija')]
+    const res = await GET(new Request('http://localhost'), { params: Promise.resolve({ childId: ids.child }) })
+    const body = await res.json()
+
+    expect(body.progress.map(p => p.vjezbe_accuracy)).toEqual([80, null])
+    expect(JSON.stringify(body)).not.toMatch(/vjezbe_total_attempts|vjezbe_correct/)
+    expect(adaptChild(body).predmeti.map(p => p.prog)).toEqual([80, null])
+  })
+
   it('ruta: 0 ostaje 0, stvarna vrijednost se računa samo iz predmeta s mjerama', async () => {
     expect(await spremnost(nula('kemija'))).toBe(0)
     expect(await spremnost(stvarna('kemija'), prazan('biologija'))).toBe(20)

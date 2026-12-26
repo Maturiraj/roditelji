@@ -52,7 +52,6 @@ function pendingStub(link) {
     colorBg: 'rgba(100,116,139,.14)',
     ukupno: null,
     tjedni: 0,
-    zadaci: 0,
     satiUkupno: 0,
     cilj: null,
     aktivnost: [],

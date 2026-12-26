@@ -44,7 +44,6 @@ export default function DijetePage() {
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             {[
               { v: child.ukupno === null ? '—' : `${child.ukupno}%`, l: 'napredak', c: 'var(--green)' },
-              { v: child.zadaci,       l: 'zadataka', c: 'var(--blue)' },
               { v: `${child.satiUkupno}h`, l: 'učenja', c: 'var(--gold)' },
             ].map((s, i) => (
               <div key={i} style={{ textAlign: 'center', padding: '12px 18px', background: 'var(--s1)', borderRadius: 13, border: '1px solid var(--bdr)' }}>
@@ -74,7 +73,6 @@ export default function DijetePage() {
                   <div style={{ width: 38, height: 38, borderRadius: 10, background: `${p.color}14`, border: `1px solid ${p.color}22`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--fh)', fontSize: 15, fontWeight: 900, color: p.color, flexShrink: 0 }}>{i + 1}</div>
                   <div style={{ flex: 1 }}>
                     <div style={{ fontWeight: 700, fontSize: 14 }}>{p.name}</div>
-                    <div style={{ fontSize: 11, color: 'var(--muted)' }}>{p.zadaci} zad · {p.sati}h</div>
                   </div>
                   {rs && <span style={{ fontSize: 10, fontWeight: 700, color: rs.color, background: rs.bg, border: `1px solid ${rs.border}`, padding: '2px 8px', borderRadius: 99 }}>{p.rizik}</span>}
                 </div>

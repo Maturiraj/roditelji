@@ -88,7 +88,7 @@ export async function GET(_request, { params } = {}) {
       .limit(3),
     admin
       .from('user_predmet_progress')
-      .select('predmet, skripte_total_chapters, skripte_viewed_chapters, skripte_mastered_chapters, vjezbe_total_attempts, vjezbe_correct, vjezbe_accuracy, simulator_best_score, simulator_last_score, simulator_attempts_count, last_activity_at')
+      .select('predmet, skripte_total_chapters, skripte_viewed_chapters, skripte_mastered_chapters, vjezbe_total_attempts, vjezbe_accuracy, simulator_best_score, simulator_last_score, simulator_attempts_count, last_activity_at')
       .eq('user_id', childId),
     admin
       .from('simulator_attempts')
@@ -196,7 +196,11 @@ export async function GET(_request, { params } = {}) {
       plan: mergeFamilyTier(getEffectiveTier(profile), familyPlan),
     },
     targets: enrichedTargets,
-    progress,
+    // Roditelj vježbe vidi samo kao postotak: broj pokušaja ne napušta poslužitelj.
+    progress: progress.map(({ vjezbe_total_attempts, vjezbe_correct: _tocni, vjezbe_accuracy, ...ostalo }) => ({
+      ...ostalo,
+      vjezbe_accuracy: vjezbe_total_attempts > 0 ? vjezbe_accuracy : null,
+    })),
     sim_attempts: simAttempts,
     activity,
     last_active_at: lastActiveMerged?.toISOString() || null,

@@ -41,7 +41,6 @@ export default function PregledPage() {
       <div className="r-sg">
         <StatCard label="Ukupni napredak"     value={child.ukupno === null ? '—' : `${child.ukupno}%`}  sub={child.ukupno === null ? NEMA_PODATAKA : `${child.tjedni} tjedana aktivno`}      color="var(--green)" glow="rgba(62,207,110,.26)"  delay={0} />
         <StatCard label="Učenje ovaj tjedan"  value={`${totalH}h`}       sub={`${activeDays}/7 aktivnih dana`}         color="var(--blue)"  glow="rgba(75,123,255,.26)"  delay={.07} />
-        <StatCard label="Zadataka riješeno"   value={child.zadaci}       sub="svi predmeti"                            color="var(--teal)"  glow="rgba(45,207,190,.26)"  delay={.14} />
         <StatCard label="Pažnja"              value={bezPodataka ? '—' : warns.length === 0 ? '✓ OK' : warns.length} sub={bezPodataka ? NEMA_PODATAKA : warns.length === 0 ? 'Sve u redu' : 'aktualnih upozorenja'} color={warns.length > 0 ? 'var(--red)' : bezPodataka ? 'var(--muted)' : 'var(--green)'} glow={warns.length > 0 ? 'rgba(248,113,113,.26)' : 'rgba(62,207,110,.26)'} delay={.21} />
       </div>
 
